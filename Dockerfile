@@ -1,6 +1,7 @@
-FROM debian:bookworm-slim
+FROM scottyhardy/docker-wine
 LABEL org.opencontainers.image.source=https://github.com/gustavofilhoif8/trabalhostelio
-WORKDIR /app
-COPY atividademario.exe /app/atividademario.exe
-RUN chmod +x /app/atividademario.exe
-CMD ["/app/atividademario.exe"]
+ENV WINEDEBUG=-all
+RUN mkdir -p /dados && chmod 777 /dados
+COPY casas_ceara libsqlite3-0.dll /app/
+WORKDIR /dados
+CMD ["wine", "/app/casas_ceara"]
